@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; text-align: center; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+        .card { background: #111; padding: 30px; border: 2px solid #ff00ff; border-radius: 20px; box-shadow: 0 0 20px #ff00ff; width: 80%; max-width: 400px; }
+        h1 { font-size: 24px; margin-bottom: 20px; color: #00ffff; }
+        input { width: 90%; padding: 12px; margin-bottom: 20px; border-radius: 10px; border: none; font-size: 18px; text-align: center; }
+        button { background: #ff00ff; color: #fff; border: none; padding: 15px 30px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 18px; width: 100%; }
+        .hidden { display: none; }
+        #noBtn { background: #333; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="step1">
+        <h1>🔐 Введи секретный код</h1>
+        <input type="text" id="pass" placeholder="Тут слово...">
+        <button onclick="go()">ВОЙТИ</button>
+    </div>
+
+    <div class="card hidden" id="step2">
+        <h1 id="question">Будешь моей девушкой? 💖</h1>
+        <button onclick="yes()">ДА!</button>
+        <button id="noBtn" onmouseover="move()">Нет</button>
+    </div>
+
+    <script>
+        function go() {
+            var p = document.getElementById('pass').value.toLowerCase();
+            if(p === 'космос') {
+                document.getElementById('step1').classList.add('hidden');
+                document.getElementById('step2').classList.remove('hidden');
+            } else {
+                alert('Неа, не тот код!');
+            }
+        }
+
+        function yes() {
+            document.getElementById('question').innerHTML = "Я ЗНАЛ! ЛЮБЛЮ ТЕБЯ! ❤️";
+            document.getElementById('noBtn').classList.add('hidden');
+        }
+
+        function move() {
+            var b = document.getElementById('noBtn');
+            b.style.position = 'absolute';
+            b.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            b.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+        }
+    </script>
+</body>
+</html>
